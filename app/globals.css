@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --matrix-black: #000000;
+  --matrix-dark: #0d0208;
+  --matrix-green: #00ff41;
+  --matrix-green-dim: #008f11;
+  --matrix-green-dark: #003b00;
+  --matrix-green-glow: #00ff41;
+  --terminal-text: #0f0;
+  --card: 0 0% 0%;
+  --card-foreground: 120 100% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-[#003b00];
+  }
+  
+  body {
+    @apply bg-black text-[#00ff41] font-mono;
+    background: #000000;
+    min-height: 100vh;
+  }
+  
+  ::selection {
+    background: #00ff41;
+    color: #000;
+  }
+}
+
+@layer components {
+  .matrix-border {
+    @apply border border-[#003b00];
+  }
+  
+  .matrix-card {
+    @apply border border-[#003b00] rounded-lg;
+    background: #000000 !important;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+  
+  .matrix-button {
+    @apply bg-transparent border border-[#00ff41] text-[#00ff41] px-4 py-2;
+    @apply hover:bg-[#00ff41] hover:text-black transition-all duration-200;
+  }
+  
+  .matrix-input {
+    @apply bg-black border border-[#003b00] text-[#00ff41] px-3 py-2;
+    @apply focus:border-[#00ff41] focus:outline-none;
+  }
+  
+  .matrix-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .matrix-scrollbar::-webkit-scrollbar-track {
+    background: #000;
+    border: 1px solid #003b00;
+  }
+  
+  .matrix-scrollbar::-webkit-scrollbar-thumb {
+    background: #003b00;
+    border: 1px solid #00ff41;
+  }
+  
+  .matrix-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #00ff41;
+  }
+  
+  .matrix-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.08;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .solid-black {
+    background: #000000 !important;
+  }
+}
